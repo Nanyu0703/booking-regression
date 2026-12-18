@@ -1,0 +1,21 @@
+name: Booking regression
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check healthy service
+        run: python -m booking_regression
+      - name: Verify seeded failures and their reports
+        run: python -m unittest discover -s tests -v
